@@ -1,12 +1,31 @@
 package entity;
 
-public abstract  class Assurance {
+public  class Assurance {
 
+    private   int id ;
     private  String numeroContrat ;
     private String nomClient ;
     private double montantCotisation;
-
     private static int compteurContrat = 0;
+
+    public void setNomClient(String nomClient) {
+        this.nomClient = nomClient;
+    }
+
+    public void setMontantCotisation(double montantCotisation) {
+        this.montantCotisation = montantCotisation;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public Assurance(int id, String numeroContrat, String nomClient, double montantCotisation) {
+        this.id = id;
+        this.numeroContrat = numeroContrat;
+        this.nomClient = nomClient;
+        this.montantCotisation = montantCotisation;
+    }
 
     public Assurance(String nomClient, double montantCotisation) {
         this.nomClient = nomClient;
@@ -31,8 +50,12 @@ public abstract  class Assurance {
         return montantCotisation;
     }
 
-    public abstract double calculerPrime();
-    public abstract String getTypeAssurance();
+    public  double calculerPrime(){
+        return 0;
+    };
+    public  String getTypeAssurance(){
+        return "Assurance";
+    };
 
     public double  calculerCoutTotal(int nbAnnees) {
     return nbAnnees*calculerPrime();
